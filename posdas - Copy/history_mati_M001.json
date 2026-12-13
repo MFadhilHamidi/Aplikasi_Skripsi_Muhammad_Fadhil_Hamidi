@@ -1,0 +1,21 @@
+[
+    {
+        "id_mati": "M001",
+        "nomor_surat": "472.12\/0001\/RAH-ASN\/2026",
+        "tanggal_surat": "2026-08-23",
+        "nama": "Agus Pratama",
+        "ttl": "banjarmasin, 2026-05-31",
+        "jenkel": "Laki-laki",
+        "suku": "Selasa",
+        "agama": "banjarmasin",
+        "status": "2026-08-23",
+        "pekerjaan": "keracunan",
+        "nik": "Ahmad Fadhel",
+        "alamat": "JL PASIR PUTIH",
+        "keterangan": "kakek",
+        "keperluan": "",
+        "barcode": "uploads_barcode\/barcode_M001_1787523012.png",
+        "created_at": "24-August-2026 00:10:12",
+        "form_state": "final"
+    }
+]

@@ -1,0 +1,21 @@
+[
+    {
+        "id_mati": "M002",
+        "nomor_surat": "472.12\/0001\/RAH-ASN\/2026",
+        "tanggal_surat": "2026-07-12",
+        "nama": "Ahmad Susanto",
+        "ttl": "30\/Kandui, 2002-07-06",
+        "jenkel": "Laki-laki",
+        "suku": "Senin",
+        "agama": "rumah",
+        "status": "2026-07-12",
+        "pekerjaan": "sakit",
+        "nik": "Famidi",
+        "alamat": "JL. BATU PUTIH",
+        "keterangan": "Anak",
+        "keperluan": "",
+        "barcode": "uploads_barcode\/barcode_M002_1783859130.png",
+        "created_at": "12-July-2026 14:25:30",
+        "form_state": "final"
+    }
+]

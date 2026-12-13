@@ -1,0 +1,2 @@
+{"nomor_surat":"400\/0056\/RAH-ASN\/2025","tanggal":"12 February 2000","nama":"Ahmad Fadham ","nik":"63710422039810011","pekerjaan":"Programmer","keperluan":"Melengkapi persyaratan administrasi pengajuan KPR di Bank BTN"}
+{"nomor_surat":"400\/0056\/RAH-ASN\/2025","tanggal":"20 December 2005","nama":"Ahmad Fadham ","nik":"63710422039810011","pekerjaan":"Programmer","keperluan":" Melengkapi persyaratan administrasi pengajuan KPR di Bank BTN"}

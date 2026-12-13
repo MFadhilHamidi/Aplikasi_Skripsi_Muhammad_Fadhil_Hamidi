@@ -1,0 +1,40 @@
+[
+    {
+        "id_rumah": "D010",
+        "nomor_surat": "",
+        "tanggal_surat": "2026-06-22",
+        "nama": "Budi",
+        "ttl": "Jakarta, 2007-10-23",
+        "jenkel": "Laki-laki",
+        "suku": "Indonesia",
+        "agama": "Islam",
+        "status": "Belum Kawin",
+        "pekerjaan": "Wiraswasta",
+        "nik": "3201011203900001",
+        "alamat": "Jl. Merdeka No. 45",
+        "keterangan": "Bahwa nama tersebut di atas benar adalah warga Kelurahan Alalak Selatan dan belum memiliki rumah.",
+        "keperluan": "Sebagai persyaratan administrasi permohonan Bantuan Perumahan.",
+        "barcode": "",
+        "created_at": "22-June-2026 04:06:15",
+        "form_state": "draft"
+    },
+    {
+        "id_rumah": "D010",
+        "nomor_surat": "400\/0007\/RAH-ASN\/2026",
+        "tanggal_surat": "2026-06-22",
+        "nama": "Budi",
+        "ttl": "Jakarta, 2007-10-23",
+        "jenkel": "Laki-laki",
+        "suku": "Indonesia",
+        "agama": "Islam",
+        "status": "Belum Kawin",
+        "pekerjaan": "Wiraswasta",
+        "nik": "3201011203900001",
+        "alamat": "Jl. Merdeka No. 45",
+        "keterangan": "Bahwa nama tersebut di atas benar adalah warga Kelurahan Alalak Selatan dan belum memiliki rumah.",
+        "keperluan": "Sebagai persyaratan administrasi permohonan Bantuan Perumahan.",
+        "barcode": "uploads_barcode\/barcode_D010_1782094045.png",
+        "created_at": "22-June-2026 04:07:25",
+        "form_state": "final"
+    }
+]

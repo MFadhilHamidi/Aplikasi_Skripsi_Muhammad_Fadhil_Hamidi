@@ -1,0 +1,184 @@
+<?php
+include "inc/koneksi.php";
+
+// Set header for download if requested, otherwise display HTML for printing
+if (isset($_GET['download']) && $_GET['download'] == 'doc') {
+    header("Content-Type: application/vnd.ms-word");
+    header("Expires: 0");
+    header("Cache-Control: must-revalidate, post-check=0, pre-check=0");
+    header("content-disposition: attachment;filename=" . date('d-m-Y') . "_laporan_data_survey.doc");
+}
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Data Survey Kepuasan</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 1cm;
+        }
+
+        body {
+            font-family: "Times New Roman", serif;
+            font-size: 11pt;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .header {
+            text-align: center;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            border-bottom: 3px double black;
+        }
+
+        .header img {
+            position: absolute;
+            top: 5px;
+            left: 20px;
+            width: 70px;
+            height: auto;
+        }
+
+        .judul {
+            font-weight: bold;
+            text-align: center;
+            font-size: 14pt;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10pt;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 6px;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .signature {
+            float: right;
+            text-align: center;
+            margin-top: 30px;
+            margin-right: 20px;
+            width: 250px;
+        }
+        
+        .no-print {
+            display: none;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+    <!-- Tombol Print (Hanya tampil di layar) -->
+    <div style="text-align: right; margin-bottom: 20px;" class="no-print">
+         <button onclick="window.print()" style="padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px;">
+            <i class="fa fa-print"></i> Cetak Laporan
+        </button>
+    </div>
+
+    <!-- Header Sesuai Contoh -->
+    <div class="header">
+        <img src="dist/img/logo kelurahan.png" alt="Logo">
+        <div style="font-size: 14pt; font-weight: bold;">PEMERINTAH KOTA BANJARMASIN</div>
+        <div style="font-size: 14pt; font-weight: bold;">KECAMATAN BANJARMASIN UTARA</div>
+        <div style="font-size: 18pt; font-weight: bold;">KELURAHAN ALALAK SELATAN</div>
+        <div style="font-size: 11pt;">Komp. Dasamaya II RT.14 RW.02, Banjarmasin</div>
+    </div>
+
+    <div class="judul">LAPORAN DATA SURVEY KEPUASAN MASYARAKAT</div>
+    <div style="text-align: left; margin-bottom: 20px;">Laporan ini menyajikan hasil survey kepuasan masyarakat terhadap pelayanan di Kelurahan Alalak Selatan</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th width="30">No</th>
+                <th>Nama</th>
+                <th>Pelayanan</th>
+                <th>Hasil</th>
+                <th>Saran dan Kritik</th>
+                <th>Tanggal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php
+            $no = 1;
+            // Filter logic bisa ditambahkan jika perlu, sementara ambil semua data survey
+            $sql = $koneksi->query("SELECT * FROM tb_survey ORDER BY tanggal DESC");
+            while ($data = $sql->fetch_assoc()) {
+            ?>
+                <tr>
+                    <td align="center"><?= $no++; ?></td>
+                    <td><?= htmlspecialchars($data['nama']); ?></td>
+                    <td><?= htmlspecialchars($data['pelayanan']); ?></td>
+                    <td><?= htmlspecialchars($data['hasil']); ?></td>
+                    <td><?= htmlspecialchars($data['saran']); ?></td>
+                    <td align="center"><?= date('d-m-Y', strtotime($data['tanggal'])); ?></td>
+                </tr>
+            <?php } ?>
+        </tbody>
+    </table>
+
+    <div class="signature">
+        <p>Banjarmasin, <?= date('d F Y'); ?></p>
+        <p>Mengetahui,</p>
+        <p><b>Lurah Alalak Selatan</b></p>
+        
+        <?php
+        // Mencari path qr code berdasarkan root index.php atau langsung
+        $qr_path = __DIR__ . '/../../uploads_barcode/qr_lurah.png';
+        if (!file_exists($qr_path)) {
+            $qr_path = __DIR__ . '/../uploads_barcode/qr_lurah.png'; // Jika directory kedalaman 1
+        }
+        if (file_exists($qr_path)):
+            $qr_data = base64_encode(file_get_contents($qr_path));
+        ?>
+            <img src="data:image/png;base64,<?= $qr_data ?>" style="width: 80px; margin: 10px 0;">
+        <?php else: ?>
+            <br><br><br><br><br>
+        <?php endif; ?>
+<p><b style="text-decoration: underline;">Muhammad Liga Syuhada, S.STP</b></p>
+        <p>NIP. 19911121 201507 1 001</p>
+    </div>
+
+    <script>
+        // Auto print saat load, lalu redirect setelah 1 detik agar dialog print sempat muncul
+        window.onload = function() {
+            window.print();
+            setTimeout(function() {
+                window.location.href = 'index.php?page=MyApp/data_survey';
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+[
+    {
+        "id_rumah": "D009",
+        "nomor_surat": "",
+        "tanggal_surat": "2026-07-06",
+        "nama": "Agus Pratama",
+        "ttl": "Surabaya, 2005-02-22",
+        "jenkel": "Laki-laki",
+        "suku": "Indonesia",
+        "agama": "Kristen",
+        "status": "Cerai Hidup",
+        "pekerjaan": "PNS",
+        "nik": "3171031010850005",
+        "alamat": "Komp. Polri No. 12",
+        "keterangan": "Bahwa nama tersebut di atas benar adalah warga Kelurahan Alalak Selatan dan belum memiliki rumah.",
+        "keperluan": "Sebagai persyaratan administrasi permohonan Bantuan Perumahan.",
+        "barcode": "",
+        "created_at": "06-July-2026 12:59:36",
+        "form_state": "draft"
+    },
+    {
+        "id_rumah": "D009",
+        "nomor_surat": "400\/0009\/RAH-ASN\/2026",
+        "tanggal_surat": "2026-07-06",
+        "nama": "Agus Pratama",
+        "ttl": "Surabaya, 2005-02-22",
+        "jenkel": "Laki-laki",
+        "suku": "Indonesia",
+        "agama": "Kristen",
+        "status": "Cerai Hidup",
+        "pekerjaan": "PNS",
+        "nik": "3171031010850005",
+        "alamat": "Komp. Polri No. 12",
+        "keterangan": "Bahwa nama tersebut di atas benar adalah warga Kelurahan Alalak Selatan dan belum memiliki rumah.",
+        "keperluan": "Sebagai persyaratan administrasi permohonan Bantuan Perumahan.",
+        "barcode": "",
+        "created_at": "06-July-2026 13:02:52",
+        "form_state": "final"
+    }
+]
